@@ -15,6 +15,7 @@ nav h1{font:700 18px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:0 8px
 nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#cfd1f5;padding:7px 10px;border-radius:8px;font:inherit;font-size:15px;cursor:pointer;margin-bottom:1px}
 nav button i{font:700 12px/22px system-ui;font-style:normal;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.12);text-align:center;flex:none}
 nav button:hover{background:rgba(255,255,255,.08)}nav button.on{background:var(--acc);color:#2a1d00;font-weight:600}nav button.on i{background:rgba(0,0,0,.15)}
+nav .api-nav{display:block;color:#cfd1f5;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}nav .api-nav:hover{background:rgba(255,255,255,.1)}
 .mn{min-width:0}.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 28px;background:var(--surf);border-bottom:1px solid var(--line)}
 .top .inst{font:700 17px "Bricolage Grotesque",system-ui,sans-serif;margin-right:auto}.ham{display:none}
 .chip{font-size:12.5px;padding:2px 10px;border-radius:20px;background:rgba(242,169,59,.2);border:1px solid var(--acc)}
@@ -433,7 +434,7 @@ const v={id:++DB.n,s:d.s,sem:+d.sem,due:d.due};DB.inv.push(v);f.forEach(x=>DB.ii
 set(d){const g=[d.g0,d.g1,d.g2,d.g3].map(Number),a=+d.att;if(!d.name.trim())throw"Institution name is required.";if(g.some(isNaN)||!(g[0]<=100&&g[0]>g[1]&&g[1]>g[2]&&g[2]>g[3]&&g[3]>0))throw"Grade cut-offs must decrease from A to D and stay between 1 and 100.";if(isNaN(a)||a<0||a>100)throw"Attendance minimum must be 0 to 100.";
 Object.assign(DB.cfg,{name:d.name.trim(),cur:+d.cur,att:a,g});log("UPDATE","Settings changed");return"Settings saved."}};
 function draw(){P=perms();let v=M[view]?view:"dash";view=v;
-$("nav").innerHTML=`<h1>${esc(DB.cfg.name)}</h1><small>College Management System</small>`+G.map(([g,ms])=>{const a=ms.filter(can);return a.length?`<div class="gl">${g}</div>`+a.map(m=>`<button class="${m==v?"on":""}" data-v="${m}"><i>${M[m][0][0]}</i>${M[m][0]}</button>`).join(""):""}).join("");
+$("nav").innerHTML=`<h1>${esc(DB.cfg.name)}</h1><small>College Management System</small>`+G.map(([g,ms])=>{const a=ms.filter(can);return a.length?`<div class="gl">${g}</div>`+a.map(m=>`<button class="${m==v?"on":""}" data-v="${m}"><i>${M[m][0][0]}</i>${M[m][0]}</button>`).join(""):""}).join("")+`<div class="gl">Backend</div><a class="api-nav" href="api-console.html">⚡ FastAPI Live API</a>`;
 $("top").innerHTML=`<button class="ham" data-menu aria-label="Menu">☰</button><span class="inst">${esc(DB.cfg.name)}</span><span class="chip">DEMO ONLY: simulated data, not connected to PostgreSQL or FastAPI</span><label class="as">Demo role switch<select id="cu">${DB.usr.map(u=>`<option value="${u.id}" ${u.id==DB.cu?"selected":""}>${esc(u.name+" ("+DB.ur.filter(r=>r.u==u.id).map(r=>L("role",r.r)).join(", ")+")")}</option>`).join("")}</select></label>`;
 if(!can(v)){if(lastDen!=v+DB.cu){lastDen=v+DB.cu;log("DENIED","Blocked access to "+M[v][0]);save()}$("app").innerHTML=`<h2>Access denied</h2><p class="sub">Your role cannot open “${esc(M[v][0])}”. The attempt was written to the audit log.</p>`;return}
 $("app").innerHTML=`<h2>${M[v][0]}</h2><p class="sub">${M[v][1]}</p>`+M[v][2]()}
