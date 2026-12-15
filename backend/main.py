@@ -13,6 +13,22 @@ app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True
 @app.on_event("startup")
 def create_tables_for_demo():
     Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        if (db.scalar(select(func.count()).select_from(models.Program)) or 0) == 0:
+            cs = models.Department(name="Computer Science")
+            math = models.Department(name="Mathematics")
+            business = models.Department(name="Management Sciences")
+            db.add_all([cs, math, business])
+            db.flush()
+            db.add_all([
+                models.Program(name="BS Computer Science", department_id=cs.id),
+                models.Program(name="BS Mathematics", department_id=math.id),
+                models.Program(name="BBA", department_id=business.id),
+            ])
+            db.commit()
+    finally:
+        db.close()
 @app.get("/")
 def root():
     return {"message": "College Management System API is running", "docs": "/docs"}
