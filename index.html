@@ -118,7 +118,7 @@ const refs=k=>{const o=[];for(const e in E)E[e].f.forEach(([f,,t,r])=>{if(t=="s"
 let S={DT:"arch",RP:"stu",o:"",d:today(),am:0,rs:""},Q={},P=new Set(),PD=null,H=null,lastDen="";
 const cu=()=>DB.usr.find(u=>u.id==DB.cu)||DB.usr[0];
 const perms=(u=DB.cu)=>{const s=new Set();DB.ur.filter(x=>x.u==u).forEach(x=>{const r=DB.role.find(y=>y.id==x.r);r&&r.m.forEach(v=>s.add(v))});return s};
-const allow=(s,m)=>s.has("*")||s.has(m),can=m=>allow(P,m);
+const allow=(s,m)=>s.has("*")||s.has(m),can=m=>m==="comp"||allow(P,m);
 const log=(a,d)=>{DB.log.push({t:new Date().toISOString().slice(0,16).replace("T"," "),u:cu().name,a,d});if(DB.log.length>150)DB.log.shift()};
 const tx=fn=>{const s=JSON.stringify(DB);try{return fn()}catch(e){DB=JSON.parse(s);throw e}};
 const toast=(t,bad)=>{const e=$("toast");e.textContent=t;e.className=bad?"bad":"";e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",4200)};
@@ -155,8 +155,8 @@ enr:["Enrollment","Duplicate enrollments are blocked, and the eligibility rule i
 asm:["Assessments & marks","Marks cannot exceed the assessment maximum.",pAsm],res:["Results & grades","Totals, percentages, grades and credit-weighted GPA are computed from stored marks.",pRes],
 fee:["Fee structures","Fee heads per program. Used to build invoice items.",()=>crud("fs",{flt:"prog"})],inv:["Fee invoices","Invoices, balances and payments.",pInv],pay:["Payments & receipts","Full payment history. Payments are never edited or deleted.",pPay],
 rep:["Reports","Student, attendance, fee and academic reports with the SQL behind them.",pRep],usr:["Users","Login accounts and their roles.",()=>crud("usr")+crud("ur")],
-rbac:["Roles & access","DEMO ONLY: the role switch hides screens in the browser and is not security. Real security needs login and server-side checks (see Database → Backend plan).",pRbac],set:["Settings","Institution, grading and attendance rules.",pSet],db:["Database & architecture","What is real, what is simulated, and the relational design.",pDb]};
-const G=[["Overview",["dash"]],["People",["stu","tea","gua"]],["Academics",["dep","crs","ses","sem","enr","att","asm","res"]],["Finance",["fee","inv","pay"]],["System",["rep","usr","rbac","set","db"]]];
+rbac:["Roles & access","DEMO ONLY: the role switch hides screens in the browser and is not security. Real security needs login and server-side checks (see Database → Backend plan).",pRbac],set:["Settings","Institution, grading and attendance rules.",pSet],db:["Database & architecture","What is real, what is simulated, and the relational design.",pDb],comp:["DBMS Competition Guide","Problem, stakeholders, ERD, PK/FK, normalization, SQL, reports and demonstration plan.",()=>{S.DT="comp";return pDb()}]};
+const G=[["Overview",["dash"]],["People",["stu","tea","gua"]],["Academics",["dep","crs","ses","sem","enr","att","asm","res"]],["Finance",["fee","inv","pay"]],["System",["rep","usr","rbac","set","db","comp"]]];
 function pDash(){const cur=DB.cfg.cur,ens=DB.enr.filter(e=>e.sem==cur),A=DB.att,pa=apc(A)??0,fin=can("inv"),coll=sum(DB.pay,p=>p.amt),out=sum(DB.inv,bal),rate=coll+out?Math.round(coll/(coll+out)*100):0,od=DB.inv.filter(i=>i.due<today()&&bal(i)>0).length,sl=DB.enr.map(e=>sc(e.id)).filter(Boolean),av=sl.length?(sum(sl,x=>x.p)/sl.length).toFixed(1):0;
 const cards=[["Total students",DB.stu.length],["Total teachers",DB.tea.length],["Total courses",DB.crs.length],["Total enrollments",DB.enr.length+" ("+ens.length+" this semester)"],["Attendance",pa+"%"],["Avg. academic score",av+"%"]].concat(fin?[["Fee collected",pk(coll)],["Outstanding fees",pk(out)],["Overdue invoices",od]]:[]);
 const mx=Math.max(1,...DB.crs.map(c=>ens.filter(e=>e.crs==c.id).length));
