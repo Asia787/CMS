@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select, func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from .database import Base, engine, get_db
+from .database import Base, engine, get_db, SessionLocal
 from . import models
 from .schemas import StudentCreate, StudentUpdate, StudentOut, DashboardSummary
 app = FastAPI(title="College Management System API", version="1.0.0", description="FastAPI + SQLAlchemy + PostgreSQL backend for the CMS academic demo.")
@@ -20,6 +20,11 @@ def root():
 def health(db: Session = Depends(get_db)):
     db.execute(select(1))
     return {"status": "ok", "database": "connected"}
+@app.get("/api/programs")
+def list_programs(db: Session = Depends(get_db)):
+    rows = db.execute(select(models.Program.id, models.Program.name, models.Program.department_id).order_by(models.Program.name)).all()
+    return [{"id": r.id, "name": r.name, "department_id": r.department_id} for r in rows]
+
 @app.get("/api/dashboard", response_model=DashboardSummary)
 def dashboard(db: Session = Depends(get_db)):
     return DashboardSummary(students=db.scalar(select(func.count()).select_from(models.Student)) or 0, teachers=db.scalar(select(func.count()).select_from(models.Teacher)) or 0, courses=db.scalar(select(func.count()).select_from(models.Course)) or 0, invoices=db.scalar(select(func.count()).select_from(models.FeeInvoice)) or 0)
