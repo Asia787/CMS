@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>College Management System</title><meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#f4f5fa;--surf:#fff;--ink:#1c1e33;--mut:#656a88;--line:#dfe1ee;--pri:#2b2f77;--onpri:#fff;--acc:#f2a93b;--ok:#1d7a4f;--bad:#b3261e;--side:#20245e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142a;--surf:#1b1e3b;--ink:#eceefb;--mut:#9ea3c8;--line:#2d3160;--pri:#8e94ff;--onpri:#10122a;--side:#0d0f22;--ok:#5fd09b;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#12142a;--surf:#1b1e3b;--ink:#eceefb;--mut:#9ea3c8;--line:#2d3160;--pri:#8e94ff;--onpri:#10122a;--side:#0d0f22;--ok:#5fd09b;--bad:#ff8a80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+nav{background:var(--side);color:#e8e9ff;padding:18px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font:700 18px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:0 8px 2px;color:#fff}nav small{display:block;margin:0 8px 10px;color:#aab;font-size:12px}
+.gl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8f93c9;margin:14px 10px 4px}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#cfd1f5;padding:7px 10px;border-radius:8px;font:inherit;font-size:15px;cursor:pointer;margin-bottom:1px}
+nav button i{font:700 12px/22px system-ui;font-style:normal;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.12);text-align:center;flex:none}
+nav button:hover{background:rgba(255,255,255,.08)}nav button.on{background:var(--acc);color:#2a1d00;font-weight:600}nav button.on i{background:rgba(0,0,0,.15)}
+.mn{min-width:0}.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 28px;background:var(--surf);border-bottom:1px solid var(--line)}
+.top .inst{font:700 17px "Bricolage Grotesque",system-ui,sans-serif;margin-right:auto}.ham{display:none}
+.chip{font-size:12.5px;padding:2px 10px;border-radius:20px;background:rgba(242,169,59,.2);border:1px solid var(--acc)}
+.as{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}.as select{width:auto;padding:4px 8px}
+main{padding:24px 28px;max-width:1180px;width:100%}
+h2{font:700 27px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 2px}.sub{color:var(--mut);margin:0 0 18px}
+h3{font:500 18px "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 10px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:6px;padding:10px 14px}
+.stat b{font:700 26px "Bricolage Grotesque",system-ui,sans-serif;display:block}.stat span{color:var(--mut);font-size:13.5px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle}th{color:var(--mut);font-weight:600;white-space:nowrap}
+.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px;flex:1 1 150px;margin-bottom:8px}.row label{margin:0}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input[type=radio]{width:auto}.rd{display:flex;gap:14px}.rd label{flex-direction:row;align-items:center;gap:4px;margin:0;color:var(--ink);flex:none}
+.btn{background:var(--pri);color:var(--onpri);border:0;padding:8px 14px;border-radius:6px;font:600 14.5px inherit;font-family:inherit;cursor:pointer}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--line)}.btn.s{padding:3px 9px;font-size:13px;background:none;color:var(--pri);border:1px solid var(--line)}.btn.s.d{color:var(--bad)}.btn.bad{background:var(--bad);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.srch{max-width:260px}.err{color:var(--bad);font-weight:600;min-height:1.2em;margin:4px 0}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;margin:0 0 12px;font:12.5px/1.45 ui-monospace,Menlo,monospace}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--pri)}
+.hb{display:grid;grid-template-columns:90px 1fr 48px;gap:8px;align-items:center;margin:6px 0;font-size:14px}.hb b{text-align:right}
+.tag{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--line);font-size:12.5px;font-weight:600}.tag.ok{background:rgba(29,122,79,.16);color:var(--ok)}.tag.bad{background:rgba(179,38,30,.15);color:var(--bad)}.tag.warn{background:rgba(242,169,59,.25)}
+.donut{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;flex:none}.donut b{background:var(--surf);width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:700 20px "Bricolage Grotesque",system-ui}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.tabs button{background:var(--surf);color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:20px;font:inherit;font-size:14px;cursor:pointer}.tabs button.on{background:var(--pri);color:var(--onpri)}
+.act{list-style:none;margin:0;padding:0}.act li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.act small{color:var(--mut)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);width:min(520px,94vw);padding:20px}dialog::backdrop{background:rgba(10,12,30,.55)}
+#ff{display:block}.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.rc{border:1px dashed var(--mut);border-radius:8px;padding:14px;line-height:1.7}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;max-width:min(420px,90vw);display:none;z-index:9;font-weight:600}#toast.bad{background:var(--bad);color:#fff}
+svg text{font-family:system-ui,sans-serif}
+@media (max-width:860px){body{grid-template-columns:1fr}nav{position:fixed;z-index:5;left:0;top:0;width:260px;transform:translateX(-105%);transition:transform .2s;padding-top:calc(18px + env(safe-area-inset-top,0px))}body.nv nav{transform:none}.ham{display:block;background:none;border:1px solid var(--line);border-radius:6px;font-size:18px;color:var(--ink);padding:2px 10px}main{padding:16px}.top{padding:10px 16px}}
+@media print{nav,.top,.noprint,#toast{display:none!important}body{display:block}main{padding:0}}
+</style></head><body>
+<nav id="nav"></nav><div class="mn"><header class="top" id="top"></header><main id="app"></main></div>
+<dialog id="dlg"><form id="ff" novalidate></form></dialog>
+<dialog id="cf"><form method="dialog"><p id="cm"></p><div class="acts"><button class="btn g" value="no">Cancel</button><button class="btn bad" value="yes">Confirm</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script>
+const KEY="cms_v3",$=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pk=n=>"Rs "+Number(n).toLocaleString("en-PK"),pad=n=>String(n).padStart(4,"0"),today=()=>new Date().toISOString().slice(0,10),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const seed=()=>{let k=100;const D={cfg:{name:"Greenfield College",cur:3,att:75,g:[85,75,65,50]},
+dep:[{id:1,name:"Computer Science",hod:1},{id:2,name:"Management Sciences",hod:5},{id:3,name:"Mathematics",hod:4}],
+prog:[{id:1,name:"BS Computer Science",dep:1},{id:2,name:"BS Software Engineering",dep:1},{id:3,name:"BBA",dep:2},{id:4,name:"BS Mathematics",dep:3}],
+tea:[{id:1,name:"Dr. Imran Javaid",email:"imran@college.edu",dep:1,title:"Professor",user:4},{id:2,name:"Ms. Hina Aslam",email:"hina@college.edu",dep:1,title:"Lecturer",user:""},{id:3,name:"Mr. Bilal Ahmad",email:"bilal@college.edu",dep:2,title:"Lecturer",user:""},{id:4,name:"Dr. Tariq Mehmood",email:"tariq@college.edu",dep:3,title:"Professor",user:""},{id:5,name:"Dr. Sadia Karim",email:"sadia@college.edu",dep:2,title:"Associate Professor",user:""}],
+gua:[{id:1,name:"Mr. Younus Ahmed",phone:"0300-1112233"},{id:2,name:"Mrs. Rubina Raza",phone:"0301-2223344"},{id:3,name:"Mr. Noor Muhammad",phone:"0302-3334455"},{id:4,name:"Mr. Iqbal Hussain",phone:"0303-4445566"}],
+sg:[{id:1,s:"BSM5-25-13",g:1,rel:"Father"},{id:2,s:"BSM5-25-14",g:2,rel:"Mother"},{id:3,s:"BBA3-25-02",g:3,rel:"Father"},{id:4,s:"BSM5-25-15",g:1,rel:"Uncle"},{id:5,s:"BBA3-25-04",g:4,rel:"Father"}],
+crs:[{id:1,code:"COMP-351",title:"Database Management Systems",cr:3,dep:1,tea:1},{id:2,code:"COMP-101",title:"Programming Fundamentals",cr:4,dep:1,tea:2},{id:3,code:"MGT-201",title:"Principles of Management",cr:3,dep:2,tea:3},{id:4,code:"MATH-110",title:"Calculus I",cr:3,dep:3,tea:4},{id:5,code:"COMP-220",title:"Data Structures",cr:3,dep:1,tea:2},{id:6,code:"MGT-310",title:"Marketing Management",cr:3,dep:2,tea:5}],
+ses:[{id:1,name:"2025-26",a:"2025-09-01",b:"2026-06-30"},{id:2,name:"2026-27",a:"2026-09-01",b:"2027-06-30"}],
+sem:[{id:1,name:"Fall 2025",ses:1,ord:1},{id:2,name:"Spring 2026",ses:1,ord:2},{id:3,name:"Fall 2026",ses:2,ord:3}],
+enr:[],att:[],asm:[],res:[],fs:[],inv:[],ii:[],pay:[],
+role:[{id:1,name:"Admin",m:["*"]},{id:2,name:"Registrar",m:["dash","stu","gua","dep","ses","sem","enr","rep"]},{id:3,name:"Teacher",m:["dash","crs","att","asm","res"]},{id:4,name:"Accountant",m:["dash","fee","inv","pay","rep"]},{id:5,name:"Student",m:["dash","res"]}],
+usr:[{id:1,name:"System Administrator",email:"admin@college.edu"},{id:2,name:"Registrar Office",email:"registrar@college.edu"},{id:3,name:"Accounts Office",email:"accounts@college.edu"},{id:4,name:"Dr. Imran Javaid",email:"imran@college.edu"},{id:5,name:"Asia Younus",email:"asia@college.edu"}],
+ur:[{id:1,u:1,r:1},{id:2,u:2,r:2},{id:3,u:3,r:4},{id:4,u:4,r:3},{id:5,u:5,r:5}],cu:1,
+log:[{t:"2026-11-26 09:12",u:"Registrar Office",a:"INSERT",d:"Student: BSMT3-25-01 / Saad Khan"},{t:"2026-11-26 11:30",u:"Accounts Office",a:"INSERT",d:"Payment recorded on a Spring 2026 invoice"},{t:"2026-11-27 10:05",u:"Dr. Imran Javaid",a:"UPSERT",d:"Attendance saved for COMP-351"},{t:"2026-11-27 14:40",u:"System Administrator",a:"UPDATE",d:"Settings changed"}]};
+const S=[["BSM5-25-13","Asia Younus",1,5],["BSM5-25-14","Ali Raza",2,5],["BBA3-25-02","Fatima Noor",3,3],["BSM5-25-15","Usman Tariq",1,5],["BSM5-25-16","Zainab Malik",2,5],["BBA3-25-03","Hamza Sheikh",3,3],["BBA3-25-04","Maryam Iqbal",3,3],["BSMT3-25-01","Saad Khan",4,3]];
+D.stu=S.map((s,i)=>({id:s[0],name:s[1],email:s[1].split(" ")[0].toLowerCase()+"@college.edu",phone:"0312-"+(1234567+i*111111),prog:s[2],sem:s[3],st:"Active",adm:(s[3]>4?"2024":"2025")+"-09-0"+(1+i%5),prom:i<5?3:0}));
+const pc={1:[1,2,5],2:[1,2,5],3:[3,6],4:[4,2]},H={1:[2,5],2:[2,5],3:[3],4:[4]};
+S.forEach((s,i)=>{if(i<7)H[s[2]].forEach(c=>D.enr.push({id:++k,s:s[0],crs:c,sem:2}));if(i!=6)pc[s[2]].forEach(c=>D.enr.push({id:++k,s:s[0],crs:c,sem:3}))});
+[2,3].forEach(sm=>D.crs.forEach(c=>(sm==2?[["Midterm",30],["Assignment",20],["Final exam",50]]:[["Midterm",30],["Assignment",20]]).forEach(([n,m])=>D.asm.push({id:++k,name:n,type:n,crs:c.id,sem:sm,max:m}))));
+D.enr.forEach(e=>D.asm.filter(a=>a.crs==e.crs&&a.sem==e.sem).forEach(a=>D.res.push({id:++k,a:a.id,e:e.id,m:Math.round(a.max*(55+(e.id*37+a.id*17)%45)/100)})));
+D.enr.filter(e=>e.sem==3).forEach(e=>["2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09"].forEach((d,j)=>D.att.push({id:++k,e:e.id,date:d,st:(e.id*7+j*3)%11==0?"A":(e.id+j)%13==0?"L":"P"})));
+[1,2,3,4].forEach(p=>[["Tuition fee",[85000,85000,70000,60000][p-1]],["Examination fee",5000],["Library & lab fee",3000]].forEach(([n,a])=>D.fs.push({id:++k,name:n,prog:p,amt:a})));
+S.forEach((s,i)=>[[2,i<7],[3,i!=6]].forEach(([sm,ok])=>{if(!ok)return;const v={id:++k,s:s[0],sem:sm,due:sm==2?"2026-02-15":"2026-10-15"};D.inv.push(v);D.fs.filter(f=>f.prog==s[2]).forEach(f=>D.ii.push({id:++k,inv:v.id,fs:f.id,amt:f.amt}));
+const T=sum(D.fs.filter(f=>f.prog==s[2]),f=>f.amt),p=sm==2?(i==6?0:T):[50000,T,0,T,30000,T,0,T][i];if(p)D.pay.push({id:++k,inv:v.id,amt:p,m:["Cash","Bank transfer","Online"][i%3],date:(sm==2?"2026-02-0":"2026-10-0")+(1+i)})}));
+D.n=k;return D};
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!DB||!DB.stu)DB=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const lab=(k,r)=>k=="stu"?r.id+" – "+r.name:k=="crs"?r.code+" "+r.title:r.name;
+const L=(k,i)=>{const r=DB[k].find(x=>x.id==i);return r?lab(k,r):"—"};
+const nm=i=>"INV-"+pad(i.id),rn=p=>"RCT-"+pad(p.id);
+const itot=i=>sum(DB.ii.filter(x=>x.inv==i.id),x=>x.amt),ipaid=i=>sum(DB.pay.filter(x=>x.inv==i.id),x=>x.amt),bal=i=>itot(i)-ipaid(i);
+const lt=p=>{const g=DB.cfg.g;return p>=g[0]?[4,"A"]:p>=g[1]?[3,"B"]:p>=g[2]?[2,"C"]:p>=g[3]?[1,"D"]:[0,"F"]};
+const sc=e=>{let g=0,m=0;DB.res.filter(r=>r.e==e).forEach(r=>{const a=DB.asm.find(x=>x.id==r.a);if(a){g+=r.m;m+=a.max}});return m?{g,m,p:g/m*100}:null};
+const gr=e=>{const s=sc(e);return s?lt(s.p):[0,"-"]};
+const gpa=s=>{let c=0,p=0;DB.enr.filter(e=>e.s==s&&sc(e.id)).forEach(e=>{const cr=DB.crs.find(x=>x.id==e.crs).cr;c+=cr;p+=cr*gr(e.id)[0]});return c?(p/c).toFixed(2):"—"};
+const apc=a=>{const x=a.filter(v=>v.st!="L");return x.length?Math.round(x.filter(v=>v.st=="P").length/x.length*100):null},ap=e=>apc(DB.att.filter(x=>x.e==e));
+function elig(s,sm){const o=DB.sem.find(x=>x.id==sm).ord,r=[],st=DB.stu.find(x=>x.id==s);if(st&&st.st!="Active")r.push("student status is "+st.st+".");
+DB.enr.filter(e=>e.s==s).forEach(e=>{const m=DB.sem.find(x=>x.id==e.sem);if(m.ord>=o)return;const g=gr(e.id)[1];if(g=="-")r.push("no result recorded for "+L("crs",e.crs)+" ("+m.name+").");else if(g=="F")r.push("failed "+L("crs",e.crs)+" ("+m.name+").")});
+DB.inv.filter(i=>i.s==s).forEach(i=>{const m=DB.sem.find(x=>x.id==i.sem);if(m.ord<o&&bal(i)>0)r.push("invoice "+nm(i)+" ("+m.name+") has "+pk(bal(i))+" unpaid.")});return r}
+/* ---- entity metadata: fields [key,label,type,ref|range,optional] ---- */
+const E={dep:{n:"Departments",f:[["name","Name","t"],["hod","Head of department","s","tea",1]],u:[["name"]]},
+prog:{n:"Programs",f:[["name","Program","t"],["dep","Department","s","dep"]],u:[["name"]]},
+tea:{n:"Teachers",f:[["name","Full name","t"],["email","Email","e"],["dep","Department","s","dep"],["title","Designation","t"],["user","Login user (1:1)","s","usr",1]],u:[["email"],["user"]]},
+stu:{n:"Students",pk:1,f:[["id","Student ID","i"],["name","Full name","t"],["email","Email","e"],["phone","Contact (phone)","p"],["prog","Program","s","prog"],["sem","Semester no.","n",[1,8]],["st","Enrollment status","o",["Active","Suspended","Withdrawn","Graduated"]],["adm","Admission date","d"]],u:[["email"]],chk:d=>{if(d.adm>today())throw"Admission date cannot be in the future (CHECK violation)."}},
+gua:{n:"Guardians",f:[["name","Name","t"],["phone","Phone","p"]]},
+sg:{n:"Student–guardian links (many-to-many)",f:[["s","Student","s","stu"],["g","Guardian","s","gua"],["rel","Relation","t"]],u:[["s","g"]]},
+crs:{n:"Courses",f:[["code","Code","t"],["title","Title","t"],["cr","Credit hours","n",[1,6]],["dep","Department","s","dep"],["tea","Instructor","s","tea"]],u:[["code"]]},
+ses:{n:"Academic sessions",f:[["name","Session","t"],["a","Starts","d"],["b","Ends","d"]],u:[["name"]],chk:d=>{if(d.b<=d.a)throw"End date must be after start date (CHECK violation)."}},
+sem:{n:"Semesters",f:[["name","Semester","t"],["ses","Session","s","ses"],["ord","Order","n",[1,20]]],u:[["name"],["ses","ord"]]},
+enr:{n:"Enrollments",f:[["s","Student","s","stu"],["crs","Course","s","crs"],["sem","Semester","s","sem"]],u:[["s","crs","sem"]],chk:(d,id)=>{const o=id&&DB.enr.find(x=>x.id==id);if(o&&o.s==d.s&&o.crs==d.crs&&o.sem==d.sem)return;if(o&&(DB.att.some(a=>a.e==id)||DB.res.some(r=>r.e==id)))throw"Cannot change this enrollment: attendance or results depend on it. Add a new enrollment instead.";const m=elig(d.s,d.sem);if(m.length)throw"Not eligible for this semester: "+m.join(" ")}},
+asm:{n:"Assessments",f:[["name","Assessment name","t"],["type","Type","o",["Quiz","Assignment","Midterm","Final exam"]],["crs","Course","s","crs"],["sem","Semester","s","sem"],["max","Maximum marks","n",[1,500]]],u:[["name","crs","sem"]],chk:(d,id)=>{const a=id&&DB.asm.find(x=>x.id==id);if(!a)return;const rs=DB.res.filter(r=>r.a==id);if(rs.some(r=>r.m>d.max))throw"Cannot lower the maximum below marks already recorded ("+Math.max(...rs.map(r=>r.m))+")."; if(rs.length&&(d.crs!=a.crs||d.sem!=a.sem))throw"Cannot change course or semester: results already exist for this assessment."}},
+fs:{n:"Fee structures",f:[["name","Fee head","t"],["prog","Program","s","prog"],["amt","Amount (Rs)","n",[1,1e7]]],u:[["name","prog"]]},
+usr:{n:"Users",f:[["name","Name","t"],["email","Email","e"]],u:[["email"]]},
+ur:{n:"User roles (many-to-many)",f:[["u","User","s","usr"],["r","Role","s","role"]],u:[["u","r"]]}};
+const XF=[["att","e","enr"],["res","e","enr"],["res","a","asm"],["inv","s","stu"],["inv","sem","sem"],["ii","inv","inv"],["ii","fs","fs"],["pay","inv","inv"]];
+const refs=k=>{const o=[];for(const e in E)E[e].f.forEach(([f,,t,r])=>{if(t=="s"&&r==k)o.push([e,f])});XF.forEach(([t,f,r])=>{if(r==k)o.push([t,f])});return o};
+let S={DT:"arch",RP:"stu",o:"",d:today(),am:0,rs:""},Q={},P=new Set(),PD=null,H=null,lastDen="";
+const cu=()=>DB.usr.find(u=>u.id==DB.cu)||DB.usr[0];
+const perms=(u=DB.cu)=>{const s=new Set();DB.ur.filter(x=>x.u==u).forEach(x=>{const r=DB.role.find(y=>y.id==x.r);r&&r.m.forEach(v=>s.add(v))});return s};
+const allow=(s,m)=>s.has("*")||s.has(m),can=m=>allow(P,m);
+const log=(a,d)=>{DB.log.push({t:new Date().toISOString().slice(0,16).replace("T"," "),u:cu().name,a,d});if(DB.log.length>150)DB.log.shift()};
+const tx=fn=>{const s=JSON.stringify(DB);try{return fn()}catch(e){DB=JSON.parse(s);throw e}};
+const toast=(t,bad)=>{const e=$("toast");e.textContent=t;e.className=bad?"bad":"";e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",4200)};
+const run=fn=>{try{const m=tx(fn);save();toast(m||"Done.")}catch(e){toast(String(e),1)}draw()};
+function val(k,d,id){const c=E[k];c.f.forEach(([f,l,t,r,o])=>{const v=String(d[f]??"").trim();d[f]=v;if(!v){if(o)return;throw l+" is required (NOT NULL violation)."}
+if(t=="e"&&!/^\S+@\S+\.\S+$/.test(v))throw l+" must be a valid email address.";if(t=="p"&&!/^[0-9+\- ]{7,15}$/.test(v))throw l+" must be a valid phone number.";if(t=="i"&&!/^[A-Za-z0-9-]{3,20}$/.test(v))throw l+" must be 3 to 20 letters, digits or hyphens.";if(t=="o"&&!r.includes(v))throw l+" is not a valid choice.";if(t=="d"&&isNaN(Date.parse(v)))throw l+" must be a valid date.";
+if(t=="n"){const x=+v,[a,b]=r||[0,1e9];if(isNaN(x)||x<a||x>b)throw l+" must be a number between "+a+" and "+b+" (CHECK violation).";d[f]=x}
+if(t=="s"&&r!="stu")d[f]=+v});
+if(c.pk&&!id&&DB[k].some(r=>String(r.id).toLowerCase()==d.id.toLowerCase()))throw"Student ID "+d.id+" already exists (PRIMARY KEY violation).";
+(c.u||[]).forEach(cols=>{if(cols.every(x=>d[x]!==""&&d[x]!=null)&&DB[k].some(r=>r.id!=id&&cols.every(x=>String(r[x]).toLowerCase()==String(d[x]).toLowerCase())))throw"A record with the same "+cols.join(" + ")+" already exists (UNIQUE violation)."});
+c.chk&&c.chk(d,id)}
+function put(k,d,id){const c=E[k];val(k,d,id);const t=c.f.slice(0,2).map(([f,,y,r])=>y=="s"?L(r,d[f]):d[f]).join(" / ");
+if(id)Object.assign(DB[k].find(r=>r.id==id),d);else DB[k].push({...d,id:c.pk?d.id:++DB.n});log(id?"UPDATE":"INSERT",c.n+": "+t)}
+function del(k,id){const q0=DB[k].find(x=>x.id==id);if(k=="usr"&&id==DB.cu)throw"You are acting as this user. Switch to another user first.";if(k=="ur"&&q0&&q0.u==DB.cu)throw"Cannot remove a role from the user you are acting as (it would lock you out).";refs(k).forEach(([t,f])=>{const n=DB[t].filter(x=>x[f]==id).length;if(n)throw"Cannot delete: "+n+" row(s) in "+t+" still reference this record (FOREIGN KEY RESTRICT)."});
+const r=DB[k].find(x=>x.id==id);DB[k]=DB[k].filter(x=>x.id!=id);log("DELETE",E[k].n+": "+(r.name||r.id||id));return"Record deleted."}
+const opts=(k,sel)=>DB[k].map(x=>`<option value="${esc(x.id)}" ${x.id==sel?"selected":""}>${esc(lab(k,x))}</option>`).join("");
+const tb=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${h.length}" class="mut">No records found.</td></tr>`}</tbody></table></div>`;
+const bar=(v,m=100)=>`<div class="bar"><i style="width:${Math.min(100,m?v/m*100:0)}%"></i></div>`,bd=(t,c)=>`<span class="tag ${c||""}">${t}</span>`;
+const hb=(l,v,m,f=x=>x)=>`<div class="hb"><span>${esc(l)}</span>${bar(v,m)}<b>${f(v)}</b></div>`;
+const AC=(ok="Save")=>`<p id="ferr" class="err" role="alert"></p><div class="acts"><button type="button" class="btn g" data-x="close">Cancel</button><button class="btn">${ok}</button></div>`;
+function modal(h,fn){H=fn;$("ff").innerHTML=h;$("dlg").showModal()}
+function openF(k,id){const c=E[k],r=id?DB[k].find(x=>x.id==id):{};modal(`<h3>${id?"Edit":"Add"} ${esc(c.n.toLowerCase())}</h3>`+c.f.map(([f,l,t,rf,o])=>`<label>${l}${o?"":" *"}${t=="o"?`<select name="${f}">${rf.map(v=>`<option ${v==r[f]?"selected":""}>${v}</option>`).join("")}</select>`:t=="s"?`<select name="${f}">${o?'<option value="">— none —</option>':""}${opts(rf,r[f]??(rf=="sem"?DB.cfg.cur:""))}</select>`:`<input name="${f}" type="${t=="e"?"email":t=="n"?"number":t=="d"?"date":"text"}" value="${esc(r[f]??"")}" ${c.pk&&id&&f=="id"?"readonly":""}>`}</label>`).join("")+AC(),d=>{put(k,d,id);return"Record saved."})}
+function crud(k,x={}){const c=E[k],q=(Q[k]||"").toLowerCase(),F=Q[k+"f"]||"",fl=x.flt&&c.f.find(f=>f[0]==x.flt);
+const rows=DB[k].filter(r=>!F||r[x.flt]==F).map(r=>({r,c:c.f.map(([f,,t,rf])=>esc(t=="s"?L(rf,r[f]):r[f])).concat((x.cols||[]).map(y=>y[1](r)))})).filter(o=>!q||o.c.join(" ").toLowerCase().includes(q));
+return`<div class="panel"><h3>${esc(c.n)} <span class="mut">(${rows.length})</span></h3><div class="row noprint"><input class="srch" data-q="${k}" value="${esc(Q[k]||"")}" placeholder="Search…" aria-label="Search ${esc(c.n)}">${fl?`<select class="srch" data-fl="${k}" aria-label="Filter"><option value="">All ${esc(fl[1].toLowerCase())}s</option>${opts(fl[3],F)}</select>`:""}<button class="btn" data-add="${k}">+ Add</button></div>`+
+tb(c.f.map(f=>f[1]).concat((x.cols||[]).map(y=>y[0]),["Actions"]),rows.map(o=>o.c.concat([(x.act?x.act(o.r):"")+`<button class="btn s" data-ed="${k}:${esc(o.r.id)}">Edit</button> <button class="btn s d" data-dl="${k}:${esc(o.r.id)}">Delete</button>`])))+`</div>`}
+const M={dash:["Dashboard","College records at a glance.",pDash],stu:["Students","Admission records and profiles.",()=>crud("stu",{flt:"prog",cols:[["Department",r=>esc(L("dep",DB.prog.find(p=>p.id==r.prog).dep))],["GPA",r=>gpa(r.id)]],act:r=>`<button class="btn s" data-pf="${esc(r.id)}">Profile</button> `})],
+tea:["Teachers","Faculty members (each may have one login user).",()=>crud("tea",{flt:"dep",cols:[["Courses",r=>DB.crs.filter(c=>c.tea==r.id).map(c=>esc(c.code)).join(", ")||"—"]]})],
+gua:["Guardians","One student can have many guardians and one guardian many students.",()=>crud("gua")+crud("sg")],
+dep:["Departments & programs","One department has many programs, teachers and courses.",()=>crud("dep")+crud("prog")],
+crs:["Courses","Subjects offered, with credit hours and instructor.",()=>crud("crs",{flt:"dep",cols:[["Enrolled now",r=>DB.enr.filter(e=>e.crs==r.id&&e.sem==DB.cfg.cur).length]]})],
+ses:["Academic sessions","Yearly sessions that contain semesters.",()=>crud("ses")],sem:["Semesters","Terms inside an academic session. Order drives the eligibility rule.",()=>crud("sem")],
+enr:["Enrollment","Duplicate enrollments are blocked, and the eligibility rule is checked before saving.",pEnr],att:["Attendance","Marked per enrollment, so it always belongs to the right student, course and semester.",pAtt],
+asm:["Assessments & marks","Marks cannot exceed the assessment maximum.",pAsm],res:["Results & grades","Totals, percentages, grades and credit-weighted GPA are computed from stored marks.",pRes],
+fee:["Fee structures","Fee heads per program. Used to build invoice items.",()=>crud("fs",{flt:"prog"})],inv:["Fee invoices","Invoices, balances and payments.",pInv],pay:["Payments & receipts","Full payment history. Payments are never edited or deleted.",pPay],
+rep:["Reports","Student, attendance, fee and academic reports with the SQL behind them.",pRep],usr:["Users","Login accounts and their roles.",()=>crud("usr")+crud("ur")],
+rbac:["Roles & access","DEMO ONLY: the role switch hides screens in the browser and is not security. Real security needs login and server-side checks (see Database → Backend plan).",pRbac],set:["Settings","Institution, grading and attendance rules.",pSet],db:["Database & architecture","What is real, what is simulated, and the relational design.",pDb]};
+const G=[["Overview",["dash"]],["People",["stu","tea","gua"]],["Academics",["dep","crs","ses","sem","enr","att","asm","res"]],["Finance",["fee","inv","pay"]],["System",["rep","usr","rbac","set","db"]]];
+function pDash(){const cur=DB.cfg.cur,ens=DB.enr.filter(e=>e.sem==cur),A=DB.att,pa=apc(A)??0,fin=can("inv"),coll=sum(DB.pay,p=>p.amt),out=sum(DB.inv,bal),rate=coll+out?Math.round(coll/(coll+out)*100):0,od=DB.inv.filter(i=>i.due<today()&&bal(i)>0).length,sl=DB.enr.map(e=>sc(e.id)).filter(Boolean),av=sl.length?(sum(sl,x=>x.p)/sl.length).toFixed(1):0;
+const cards=[["Total students",DB.stu.length],["Total teachers",DB.tea.length],["Total courses",DB.crs.length],["Total enrollments",DB.enr.length+" ("+ens.length+" this semester)"],["Attendance",pa+"%"],["Avg. academic score",av+"%"]].concat(fin?[["Fee collected",pk(coll)],["Outstanding fees",pk(out)],["Overdue invoices",od]]:[]);
+const mx=Math.max(1,...DB.crs.map(c=>ens.filter(e=>e.crs==c.id).length));
+return`<div class="stats">${cards.map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join("")}</div><div class="g2">
+<div class="panel"><h3>Enrollments by course (${esc(L("sem",cur))})</h3>${DB.crs.map(c=>hb(c.code,ens.filter(e=>e.crs==c.id).length,mx)).join("")}</div>
+<div class="panel"><h3>Attendance by course (%)</h3>${DB.crs.map(c=>{const r=A.filter(a=>ens.some(e=>e.id==a.e&&e.crs==c.id));return hb(c.code,apc(r)??0,100,x=>x+"%")}).join("")}<p class="mut">Minimum required: ${DB.cfg.att}%</p></div>
+${fin?`<div class="panel"><h3>Fee collection</h3><div class="row"><div class="donut" style="background:conic-gradient(var(--ok) ${rate}%,var(--acc) 0)"><b>${rate}%</b></div><div>${bd("Collected "+pk(coll),"ok")}<br><br>${bd("Outstanding "+pk(out),"warn")}</div></div></div>`:""}
+<div class="panel"><h3>Grade distribution</h3>${["A","B","C","D","F"].map(g=>hb(g,DB.enr.filter(e=>gr(e.id)[1]==g).length,Math.max(1,DB.enr.length))).join("")}</div></div>
+<div class="panel"><h3>Recent activities</h3><ul class="act">${DB.log.slice(-8).reverse().map(l=>`<li>${bd(l.a)} ${esc(l.d)}<br><small>${esc(l.u)} · ${l.t}</small></li>`).join("")}</ul></div>`}
+function pEnr(){const cur=DB.cfg.cur;return crud("enr",{flt:"sem",cols:[["Attendance",e=>ap(e.id)==null?"—":ap(e.id)+"%"],["Grade",e=>gr(e.id)[1]]]})+`<div class="panel"><h3>Promotion eligibility for ${esc(L("sem",cur))}</h3><p class="mut">Checks earlier semesters only: every course must have a result, none may be failed (F), no earlier invoice may have an unpaid balance, and the student must be Active. Nobody is promoted automatically: an eligible student is promoted only when you press Promote and confirm.</p>${tb(["Student","Next semester","Reason","Promotion"],DB.stu.map(s=>{const m=elig(s.id,cur);return[esc(s.id+" – "+s.name),m.length?bd("Not eligible","bad"):bd("Eligible","ok"),m.length?esc(m.join(" ")):"Previous results passed and fees cleared.",s.prom==cur?bd("Promoted","ok"):m.length||s.sem>=8?"—":`<button class="btn s" data-pm="${esc(s.id)}">Promote</button>`]}))}</div>`}
+let TR=null;
+function setAtt(e,d,st){if(!DB.enr.some(x=>x.id==e))throw"Attendance needs a valid enrollment (FOREIGN KEY violation).";if(!d||d>today())throw"Attendance date cannot be in the future.";if(!["P","A","L"].includes(st))throw"Status must be Present, Absent or Leave (CHECK violation).";const x=DB.att.find(a=>a.e==e&&a.date==d);if(x)x.st=st;else DB.att.push({id:++DB.n,e,date:d,st})}
+function setMark(a,e,v){const as=DB.asm.find(x=>x.id==a),en=DB.enr.find(x=>x.id==e),m=Number(v);if(!as||!en)throw"Invalid assessment or enrollment (FOREIGN KEY violation).";if(en.crs!=as.crs||en.sem!=as.sem)throw"This student is not enrolled in the course and semester of the assessment.";if(v===""||isNaN(m)||m<0)throw"Marks must be a number, zero or more (CHECK violation).";if(m>as.max)throw"Marks for "+L("stu",en.s)+" ("+m+") exceed the maximum of "+as.max+" (CHECK violation). Nothing was saved.";const r=DB.res.find(x=>x.a==a&&x.e==e);r?r.m=m:DB.res.push({id:++DB.n,a,e,m})}
+function addPay(id,amt,m){const i=DB.inv.find(x=>x.id==id),v=Number(amt);if(!i)throw"Invoice not found.";if(!(v>0))throw"Amount must be greater than zero (CHECK violation).";if(v>bal(i))throw"Payment is more than the balance of "+pk(bal(i))+". Overpayment is not supported, so the transaction was rolled back.";const p={id:++DB.n,inv:id,amt:v,m:m||"Cash",date:today()};DB.pay.push(p);log("INSERT","Payment "+pk(v)+" on "+nm(i));return p}
+function promote(id){const s=DB.stu.find(x=>x.id==id),c=DB.cfg.cur,r=elig(id,c);if(!s)throw"Student not found.";if(r.length)throw"Not eligible: "+r.join(" ");if(s.prom==c)throw"Already promoted for this semester.";if(s.sem>=8)throw"Already in the final semester.";s.sem++;s.prom=c;log("UPDATE","Promoted "+s.name+" to semester "+s.sem);return s.name+" promoted to semester "+s.sem+"."}
+const fkBad=()=>{let n=0;const ck=(t,f,r)=>DB[t].forEach(x=>{if(x[f]!==""&&x[f]!=null&&!DB[r].some(y=>y.id==x[f]))n++});for(const e in E)E[e].f.forEach(([f,,t,r])=>{if(t=="s")ck(e,f,r)});XF.forEach(([t,f,r])=>ck(t,f,r));return n};
+function profF(id){const s=DB.stu.find(x=>x.id==id),p=DB.prog.find(x=>x.id==s.prog),e=elig(id,DB.cfg.cur);modal(`<h3>${esc(s.name)}</h3><p class="mut">${esc(s.id)} · ${bd(esc(s.st),s.st=="Active"?"ok":"warn")}</p>${tb(["Field","Value"],[["Email",esc(s.email)],["Contact",esc(s.phone)],["Department",esc(L("dep",p.dep))],["Program",esc(p.name)],["Semester no.",s.sem],["Admission date",esc(s.adm)],["Guardians",esc(DB.sg.filter(x=>x.s==id).map(x=>L("gua",x.g)+" ("+x.rel+")").join(", ")||"—")],["GPA",gpa(id)],["Fees outstanding",pk(sum(DB.inv.filter(i=>i.s==id),bal))],["Next semester",e.length?bd("Not eligible","bad")+" "+esc(e.join(" ")):bd("Eligible","ok")]])}<h3 style="margin-top:12px">Courses</h3>${tb(["Course","Semester","Attendance","Grade"],DB.enr.filter(x=>x.s==id).map(x=>[esc(L("crs",x.crs)),esc(L("sem",x.sem)),ap(x.id)==null?"—":ap(x.id)+"%",gr(x.id)[1]]))}<div class="acts"><button class="btn">Close</button></div>`,null)}
+function runTests(){const snap=JSON.stringify(DB),sq=Q,out=[];const t=(n,fn,x)=>{let ok,m;try{fn();ok=!x;m=x?"no error was raised":"succeeded"}catch(e){ok=!!x;m=String(e)}out.push([n,x?"must be rejected":"must succeed",ok,m])},a=(n,c)=>out.push([n,"must hold",!!c,c?"true":"false"]);
+const mk=o=>({id:"TEST-001",name:"Test Student",email:"t2@x.co",phone:"0300-1234567",prog:"1",sem:"1",st:"Active",adm:"2025-09-01",...o}),dy=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+t("Duplicate student ID (case-insensitive)",()=>put("stu",mk({id:"bsm5-25-13"})),1);t("Duplicate student email",()=>put("stu",mk({email:"asia@college.edu"})),1);t("Invalid email",()=>put("stu",mk({email:"bad"})),1);t("Invalid phone",()=>put("stu",mk({phone:"abc"})),1);t("Missing name",()=>put("stu",mk({name:""})),1);t("Future admission date",()=>put("stu",mk({adm:"2999-01-01"})),1);
+t("Register a valid student",()=>put("stu",mk()),0);t("Edit that student",()=>put("stu",mk({name:"Test Edited"}),"TEST-001"),0);a("Edit was saved",DB.stu.find(s=>s.id=="TEST-001").name=="Test Edited");
+t("Duplicate enrollment",()=>put("enr",{s:"BSM5-25-13",crs:"1",sem:"3"}),1);t("Enrollment of a student with unpaid earlier fees",()=>put("enr",{s:"BBA3-25-04",crs:"3",sem:"3"}),1);
+a("Promotion: Maryam is not eligible and has a reason",elig("BBA3-25-04",3).length>0);a("Promotion: Asia is eligible",elig("BSM5-25-13",3).length==0);t("Promote an ineligible student",()=>promote("BBA3-25-04"),1);t("Promote an eligible student",()=>promote("BBA3-25-03"),0);t("Promote the same student twice",()=>promote("BBA3-25-03"),1);
+const e0=DB.enr.find(e=>e.sem==3).id;t("Mark attendance",()=>setAtt(e0,dy(1),"P"),0);t("Same student/course/date again (updates, no duplicate)",()=>setAtt(e0,dy(1),"A"),0);a("Exactly one attendance row exists and shows Absent",DB.att.filter(x=>x.e==e0&&x.date==dy(1)).length==1&&DB.att.find(x=>x.e==e0&&x.date==dy(1)).st=="A");t("Invalid attendance status",()=>setAtt(e0,dy(2),"X"),1);t("Attendance in the future",()=>setAtt(e0,"2999-01-01","P"),1);t("Attendance for a missing enrollment",()=>setAtt(999999,dy(2),"P"),1);a("Attendance percentage is calculated",ap(e0)!=null);
+const a0=DB.asm.find(x=>x.sem==3),e1=DB.enr.find(e=>e.crs==a0.crs&&e.sem==3).id;t("Marks above the maximum",()=>setMark(a0.id,e1,a0.max+1),1);t("Negative marks",()=>setMark(a0.id,e1,-1),1);t("Blank marks",()=>setMark(a0.id,e1,""),1);t("Valid marks",()=>setMark(a0.id,e1,a0.max),0);t("Second entry updates instead of duplicating",()=>setMark(a0.id,e1,1),0);a("Exactly one result row",DB.res.filter(r=>r.a==a0.id&&r.e==e1).length==1);t("Marks for a student not enrolled in that course",()=>setMark(a0.id,DB.enr.find(e=>e.crs!=a0.crs).id,1),1);a("Percentage and grade are computed",!!sc(e1)&&"ABCDF".includes(gr(e1)[1]));t("Lower assessment maximum below recorded marks",()=>put("asm",{name:a0.name,type:a0.type,crs:String(a0.crs),sem:String(a0.sem),max:"1"},a0.id),1);
+const iv=DB.inv.find(i=>bal(i)>0),b0=bal(iv);t("Payment greater than the balance",()=>addPay(iv.id,b0+1,"Cash"),1);t("Zero payment",()=>addPay(iv.id,0,"Cash"),1);t("Valid partial payment",()=>addPay(iv.id,1,"Cash"),0);a("Balance dropped by the payment",bal(iv)==b0-1);t("Pay the remainder",()=>addPay(iv.id,bal(iv),"Cash"),0);a("Invoice is now fully paid",bal(iv)==0);t("Pay an already settled invoice",()=>addPay(iv.id,1,"Cash"),1);t("Duplicate invoice for student and semester",()=>F.inv({s:"BSM5-25-13",sem:"3",due:"2027-01-01"}),1);a("Receipt number exists",rn(DB.pay[DB.pay.length-1]).startsWith("RCT-"));
+t("Create a department",()=>put("dep",{name:"Test Dept",hod:""}),0);const td=DB.dep.find(d=>d.name=="Test Dept");t("Update it",()=>put("dep",{name:"Test Dept 2",hod:""},td.id),0);t("Delete it",()=>del("dep",td.id),0);a("It is gone",!DB.dep.some(d=>d.id==td.id));t("Delete a department that is in use",()=>del("dep",1),1);t("Delete a student who has records",()=>del("stu","BSM5-25-13"),1);t("Delete the user you are acting as",()=>del("usr",DB.cu),1);
+Q={stu:"asia"};let h=crud("stu");a("Search 'asia' finds Asia only",h.includes("Asia Younus")&&!h.includes("Ali Raza"));Q={stuf:"3"};h=crud("stu",{flt:"prog"});a("Filter by program BBA",h.includes("Fatima Noor")&&!h.includes("Asia Younus"));Q=sq;
+const pf=perms,ok=(u,m)=>allow(pf(u),m);a("Demo roles: Teacher can open Attendance but not Fees",ok(4,"att")&&!ok(4,"inv"));a("Demo roles: Accountant can open Payments but not Students",ok(3,"pay")&&!ok(3,"stu"));a("Demo roles: Registrar cannot open Payments",!ok(2,"pay"));a("Demo roles: Student cannot open Settings",!ok(5,"set"));a("Demo roles: Admin can open everything",ok(1,"usr")&&ok(1,"set"));
+a("Consistency: no duplicate enrollments",new Set(DB.enr.map(e=>[e.s,e.crs,e.sem].join())).size==DB.enr.length);a("Consistency: no duplicate attendance",new Set(DB.att.map(x=>x.e+"|"+x.date)).size==DB.att.length);a("Consistency: all marks within maximum",DB.res.every(r=>r.m<=DB.asm.find(x=>x.id==r.a).max));a("Consistency: no overpaid invoice",DB.inv.every(i=>bal(i)>=0));a("Consistency: every foreign key resolves",fkBad()==0);
+DB=JSON.parse(snap);return out}
+function testUI(){const p=TR?TR.filter(x=>x[2]).length:0;return`<div class="panel"><p class="mut">Runs the checks below on a temporary copy of the data, then restores your records. These test the browser simulation of the rules. The same rules must be re-tested against the real API and PostgreSQL once connected.</p><button class="btn" data-act="tests">Run all tests</button>${TR?`<p><b>${p} of ${TR.length} passed</b> ${p==TR.length?bd("All passed","ok"):bd("Failures","bad")}</p>`+tb(["Test","Expectation","Result","Message"],TR.map(x=>[esc(x[0]),x[1],x[2]?bd("PASS","ok"):bd("FAIL","bad"),esc(x[3])])):""}</div>`}
+function apiUI(){const r=[["POST","/auth/login","Anyone","(new) returns a JWT; replaces the demo role switch"],["GET, POST","/students","Admin, Registrar","crud(“stu”), openF, put"],["GET, PUT, DELETE","/students/{id}","Admin, Registrar","profF, put, del"],["GET, POST, PUT, DELETE","/teachers, /guardians, /student-guardians, /departments, /programs, /courses, /sessions, /semesters","Admin, Registrar (courses: Teacher read)","crud() for each table"],["POST","/enrollments","Admin, Registrar","put(“enr”) plus elig()"],["GET","/students/{id}/eligibility?semester_id=","Admin, Registrar","elig()"],["POST","/students/{id}/promote","Admin, Registrar","promote()"],["PUT","/attendance (upsert by enrollment and date)","Admin, Teacher","setAtt()"],["GET","/reports/attendance","Admin, Registrar, Teacher","pRep, apc()"],["POST, PUT","/assessments, /assessments/{id}/results","Admin, Teacher","crud(“asm”), setMark()"],["GET","/students/{id}/result-card","Admin, Teacher, Student (own)","pRes, sc(), gr(), gpa()"],["GET, POST","/fee-structures","Admin, Accountant","crud(“fs”)"],["POST","/invoices (items copied from fee structure)","Admin, Accountant","F.inv()"],["GET","/invoices, /invoices/{id}","Admin, Accountant","pInv, ivF"],["POST","/payments (one DB transaction)","Admin, Accountant","addPay()"],["GET","/payments, /payments/{id}/receipt","Admin, Accountant","pPay, rcpt()"],["GET","/reports/students, /fees, /academic","Admin, Registrar, Accountant","pRep"],["GET","/dashboard/summary","Any role (finance figures: Admin, Accountant)","pDash"],["GET, POST, PUT, DELETE","/users, /roles, /user-roles","Admin","crud(“usr”, “ur”), pRbac"],["GET","/audit-logs","Admin","log(), recent activity"]];
+return`<div class="panel"><p class="mut">Planned REST API (not implemented here). Errors return HTTP 422 with a message like the ones shown in this page. The last column lists the page function that each endpoint replaces.</p>${tb(["Method","Endpoint","Allowed roles","Replaces"],r.map(x=>x.map(esc)))}</div>`}
+const enrOf=(c,s)=>DB.enr.filter(e=>e.crs==c&&e.sem==s);
+function pAtt(){const off=[...new Set(DB.enr.map(e=>e.crs+":"+e.sem))];if(!off.length)return'<div class="panel">No enrollments yet.</div>';if(!off.includes(S.o))S.o=off.find(o=>o.split(":")[1]==DB.cfg.cur)||off[0];const[c,s]=S.o.split(":"),en=enrOf(c,s);
+return`<div class="panel"><div class="row"><label>Course offering<select id="ato">${off.map(o=>`<option value="${o}" ${o==S.o?"selected":""}>${esc(L("crs",o.split(":")[0])+" · "+L("sem",o.split(":")[1]))}</option>`).join("")}</select></label><label>Date<input type="date" id="atd" value="${S.d}" max="${today()}"></label></div>
+${tb(["Student","Status"],en.map(e=>{const v=(DB.att.find(a=>a.e==e.id&&a.date==S.d)||{}).st||"P";return[esc(L("stu",e.s)),`<div class="rd">${[["P","Present"],["L","Leave"],["A","Absent"]].map(([x,t])=>`<label><input type="radio" name="a${e.id}" value="${x}" ${v==x?"checked":""}>${t}</label>`).join("")}</div>`]}))}<br><button class="btn" data-sv="att">Save attendance</button></div>
+<div class="panel"><h3>Attendance summary</h3>${tb(["Student","Present","Absent","Leave","Attendance %","Status"],en.map(e=>{const a=DB.att.filter(x=>x.e==e.id),n=k=>a.filter(x=>x.st==k).length,q=ap(e.id);return[esc(L("stu",e.s)),n("P"),n("A"),n("L"),q==null?"—":bar(q)+q+"%",q==null?"—":q>=DB.cfg.att?bd("OK","ok"):bd("Shortage","bad")]}))}</div>`}
+function pAsm(){let h=crud("asm",{flt:"crs"});if(!DB.asm.length)return h;let a=DB.asm.find(x=>x.id==S.am)||DB.asm.find(x=>x.sem==DB.cfg.cur)||DB.asm[0];S.am=a.id;const en=enrOf(a.crs,a.sem);
+return h+`<div class="panel"><h3>Enter marks</h3><div class="row"><label>Assessment<select id="amk">${DB.asm.map(x=>`<option value="${x.id}" ${x.id==a.id?"selected":""}>${esc(x.name+" · "+L("crs",x.crs)+" · "+L("sem",x.sem))}</option>`).join("")}</select></label></div>
+${tb(["Student","Marks (max "+a.max+")","Course total %","Grade"],en.map(e=>{const r=DB.res.find(x=>x.a==a.id&&x.e==e.id),s=sc(e.id);return[esc(L("stu",e.s)),`<input type="number" id="m${e.id}" min="0" max="${a.max}" value="${r?r.m:""}" style="width:90px">`,s?s.p.toFixed(1)+"%":"—",gr(e.id)[1]]}))}<br><button class="btn" data-sv="marks">Save marks</button></div>`}
+function pRes(){const me=can("enr")||can("stu")?null:DB.stu.find(s=>s.email==cu().email),L2=me?[me]:DB.stu;if(!L2.some(s=>s.id==S.rs))S.rs=(L2[0]||{}).id;const rows=DB.enr.filter(e=>e.s==S.rs);
+return`<div class="panel"><label>Student<select id="rsel">${L2.map(s=>`<option value="${esc(s.id)}" ${s.id==S.rs?"selected":""}>${esc(s.id+" – "+s.name)}</option>`).join("")}</select></label></div><div class="panel"><div class="row"><h3 style="flex:1;margin:0">Result card · ${esc(L("stu",S.rs))} · GPA ${gpa(S.rs)}</h3><button class="btn s noprint" data-x="print">Print</button></div>
+${tb(["Course","Semester","Credits","Obtained","Max","Percentage","Grade","Points"],rows.map(e=>{const s=sc(e.id),g=gr(e.id),c=DB.crs.find(x=>x.id==e.crs);return[esc(c.code+" "+c.title),esc(L("sem",e.sem)),c.cr,s?s.g:"—",s?s.m:"—",s?s.p.toFixed(1)+"%":"—",s?bd(g[1],g[1]=="F"?"bad":"ok"):"—",s?g[0]:"—"]}))}
+<p class="mut">Grade scale: A ≥ ${DB.cfg.g[0]}, B ≥ ${DB.cfg.g[1]}, C ≥ ${DB.cfg.g[2]}, D ≥ ${DB.cfg.g[3]}, otherwise F. Current-semester rows are provisional (assessed work only).</p></div>`}
+const st=i=>{const b=bal(i),o=i.due<today()&&b>0?" "+bd("Overdue","bad"):"";return(b==0?bd("Paid","ok"):ipaid(i)?bd("Partial","warn"):bd("Unpaid"))+o};
+function pInv(){const f=Q.inf||"",l=DB.inv.filter(i=>!f||({Paid:bal(i)==0,Partial:bal(i)>0&&ipaid(i)>0,Unpaid:ipaid(i)==0})[f]);
+return`<div class="panel"><h3>Generate invoice</h3><form class="row" data-f="inv" novalidate><label>Student<select name="s">${opts("stu")}</select></label><label>Semester<select name="sem">${opts("sem",DB.cfg.cur)}</select></label><label>Due date<input type="date" name="due"></label><button class="btn">Generate</button></form><p class="mut">Items are copied from the fee structure of the student’s program.</p></div>
+<div class="panel"><div class="row noprint"><h3 style="margin:0;flex:1">Invoices</h3><select class="srch" data-fl="inf"><option value="">All</option><option ${f=="Paid"?"selected":""}>Paid</option><option ${f=="Partial"?"selected":""}>Partial</option><option ${f=="Unpaid"?"selected":""}>Unpaid</option></select></div>
+${tb(["Invoice","Student","Semester","Total","Paid","Balance","Status","Actions"],l.map(i=>[nm(i),esc(L("stu",i.s)),esc(L("sem",i.sem)),pk(itot(i)),pk(ipaid(i)),pk(bal(i)),st(i),`<button class="btn s" data-iv="${i.id}">Details</button> ${bal(i)>0?`<button class="btn s" data-pay="${i.id}">Pay</button>`:""}`]))}
+<p><b>Total outstanding: ${pk(sum(DB.inv,bal))}</b></p></div>`}
+function pPay(){const q=(Q.pay||"").toLowerCase(),l=DB.pay.filter(p=>!q||(L("stu",DB.inv.find(i=>i.id==p.inv).s)+rn(p)+p.m).toLowerCase().includes(q)).slice().reverse();
+return`<div class="panel"><div class="row noprint"><input class="srch" data-q="pay" value="${esc(Q.pay||"")}" placeholder="Search student, receipt, method…"></div>${tb(["Receipt","Date","Student","Invoice","Method","Amount",""],l.map(p=>{const i=DB.inv.find(x=>x.id==p.inv);return[rn(p),p.date,esc(L("stu",i.s)),nm(i),esc(p.m),pk(p.amt),`<button class="btn s" data-rc="${p.id}">Receipt</button>`]}))}<p><b>Total received: ${pk(sum(l,p=>p.amt))}</b></p></div>`}
+function rcpt(id){const p=DB.pay.find(x=>x.id==id),i=DB.inv.find(x=>x.id==p.inv),after=itot(i)-sum(DB.pay.filter(x=>x.inv==i.id&&x.id<=p.id),x=>x.amt);
+modal(`<h3>Payment receipt</h3><div class="rc"><b>${esc(DB.cfg.name)}</b><br>Receipt ${rn(p)} · ${p.date}<hr>Student: ${esc(L("stu",i.s))}<br>Invoice: ${nm(i)} (${esc(L("sem",i.sem))}), total ${pk(itot(i))}<br>Method: ${esc(p.m)}<br><b>Amount paid: ${pk(p.amt)}</b><br>Balance after this payment: ${pk(after)}</div><div class="acts"><button type="button" class="btn g" data-x="print">Print</button><button class="btn">Close</button></div>`,null)}
+function payF(id){const i=DB.inv.find(x=>x.id==id);modal(`<h3>Record payment · ${nm(i)}</h3><p>${esc(L("stu",i.s))}<br>Total ${pk(itot(i))} · Paid ${pk(ipaid(i))} · <b>Balance ${pk(bal(i))}</b></p><label>Amount (Rs) *<input name="amt" type="number" value="${bal(i)}"></label><label>Method<select name="m"><option>Cash</option><option>Bank transfer</option><option>Online</option></select></label>${AC("Record payment")}`,d=>{const p=addPay(i.id,d.amt,d.m);setTimeout(()=>rcpt(p.id),60);return"Payment committed. Balance is now "+pk(bal(i))+"."})}
+function ivF(id){const i=DB.inv.find(x=>x.id==id);modal(`<h3>${nm(i)} · ${esc(L("stu",i.s))}</h3>${tb(["Fee head","Amount"],DB.ii.filter(x=>x.inv==id).map(x=>[esc(L("fs",x.fs)),pk(x.amt)]))}<h3 style="margin-top:12px">Payment history</h3>${tb(["Receipt","Date","Method","Amount"],DB.pay.filter(x=>x.inv==id).map(p=>[rn(p),p.date,esc(p.m),pk(p.amt)]))}<p>Total ${pk(itot(i))} · Paid ${pk(ipaid(i))} · <b>Balance ${pk(bal(i))}</b></p><div class="acts"><button class="btn">Close</button></div>`,null)}
+function pRep(){const T=[["stu","Students"],["att","Attendance"],["fee","Fees"],["acd","Academic"]],cur=DB.cfg.cur;let h,q;
+if(S.RP=="stu"){h=tb(["Student","Program","Sem","Status","Guardians","Courses","GPA"],DB.stu.map(s=>[esc(s.id+" – "+s.name),esc(L("prog",s.prog)),s.sem,esc(s.st),esc(DB.sg.filter(x=>x.s==s.id).map(x=>L("gua",x.g)).join(", ")||"—"),DB.enr.filter(e=>e.s==s.id&&e.sem==cur).length,gpa(s.id)]));q="SELECT s.student_id, s.full_name, p.name AS program,\n       COUNT(e.id) AS courses\nFROM students s JOIN programs p ON p.id = s.program_id\nLEFT JOIN enrollments e ON e.student_id = s.student_id\n                       AND e.semester_id = :current\nGROUP BY s.student_id, s.full_name, p.name;"}
+else if(S.RP=="att"){h=tb(["Course","Students","Classes held","Average attendance","Below minimum"],DB.crs.map(c=>{const en=enrOf(c.id,cur),a=DB.att.filter(x=>en.some(e=>e.id==x.e));return[esc(c.code+" "+c.title),en.length,new Set(a.map(x=>x.date)).size,apc(a)==null?"—":apc(a)+"%",en.filter(e=>ap(e.id)!=null&&ap(e.id)<DB.cfg.att).length]}));q="SELECT c.code, COUNT(DISTINCT a.att_date) AS classes,\n       ROUND(100.0*AVG(CASE WHEN a.status<>'A' THEN 1 ELSE 0 END),1) AS pct\nFROM attendance a\nJOIN enrollments e ON e.id = a.enrollment_id\nJOIN courses c ON c.id = e.course_id\nGROUP BY c.code;"}
+else if(S.RP=="fee"){const r=DB.stu.map(s=>{const v=DB.inv.filter(i=>i.s==s.id);return[esc(L("stu",s.id)),sum(v,itot),sum(v,ipaid)]});h=tb(["Student","Billed","Paid","Balance"],r.map(x=>[x[0],pk(x[1]),pk(x[2]),pk(x[1]-x[2])]).concat([["<b>Total</b>",pk(sum(r,x=>x[1])),pk(sum(r,x=>x[2])),"<b>"+pk(sum(r,x=>x[1]-x[2]))+"</b>"]]));q="SELECT s.student_id, SUM(ii.amount) AS billed,\n       COALESCE(SUM(p.paid),0) AS paid\nFROM students s JOIN invoices i ON i.student_id = s.student_id\nJOIN invoice_items ii ON ii.invoice_id = i.id\nLEFT JOIN (SELECT invoice_id, SUM(amount) paid\n           FROM payments GROUP BY invoice_id) p ON p.invoice_id = i.id\nGROUP BY s.student_id;  -- paid is per-invoice, so group before joining"}
+else{h=tb(["Course","Semester","Assessed students","Average %","Highest %","Pass rate"],DB.crs.flatMap(c=>DB.sem.map(m=>{const l=enrOf(c.id,m.id).map(e=>sc(e.id)).filter(Boolean);return l.length?[esc(c.code+" "+c.title),esc(m.name),l.length,(sum(l,x=>x.p)/l.length).toFixed(1)+"%",Math.max(...l.map(x=>x.p)).toFixed(1)+"%",Math.round(l.filter(x=>x.p>=DB.cfg.g[3]).length/l.length*100)+"%"]:null}).filter(Boolean)));q="SELECT c.code, sm.name, COUNT(*) AS students,\n       AVG(t.pct) AS avg_pct, MAX(t.pct) AS top_pct\nFROM (SELECT e.id, e.course_id, e.semester_id,\n             100.0*SUM(r.marks)/SUM(a.max_marks) AS pct\n      FROM assessment_results r\n      JOIN assessments a ON a.id = r.assessment_id\n      JOIN enrollments e ON e.id = r.enrollment_id\n      GROUP BY e.id, e.course_id, e.semester_id) t\nJOIN courses c ON c.id = t.course_id\nJOIN semesters sm ON sm.id = t.semester_id\nGROUP BY c.code, sm.name;"}
+return`<div class="tabs noprint">${T.map(([k,n])=>`<button class="${k==S.RP?"on":""}" data-tab="RP:${k}">${n}</button>`).join("")}<button class="btn s" data-x="print">Print report</button></div><div class="panel">${h}</div><div class="panel"><h3>SQL behind this report</h3><pre>${esc(q)}</pre></div>`}
+function pRbac(){const ms=Object.keys(M);return`<div class="panel"><p class="mut"><b>DEMO ONLY, not real security:</b> anyone using this page can change these ticks or the role switch. In the real system the FastAPI server enforces roles from a JWT login. Tick the modules each role may open. Admin has all access. Opening a blocked module (even through the URL) shows “Access denied” and is written to the audit log.</p>${tb(["Module"].concat(DB.role.map(r=>r.name)),ms.map(m=>[M[m][0]].concat(DB.role.map(r=>`<input type="checkbox" data-rp="${r.id}:${m}" ${r.m.includes("*")||r.m.includes(m)?"checked":""} ${r.m.includes("*")?"disabled":""} aria-label="${esc(r.name+" "+M[m][0])}">`))))}</div>`}
+function pSet(){const c=DB.cfg;return`<div class="panel"><form data-f="set" novalidate><div class="row"><label>Institution name<input name="name" value="${esc(c.name)}"></label><label>Current semester<select name="cur">${opts("sem",c.cur)}</select></label><label>Minimum attendance %<input name="att" type="number" value="${c.att}"></label></div><div class="row"><label>A from %<input name="g0" type="number" value="${c.g[0]}"></label><label>B from %<input name="g1" type="number" value="${c.g[1]}"></label><label>C from %<input name="g2" type="number" value="${c.g[2]}"></label><label>D from % (pass mark)<input name="g3" type="number" value="${c.g[3]}"></label></div><button class="btn">Save settings</button></form></div>
+<div class="panel"><h3>Demo data</h3><p class="mut">Everything lives in this browser only. Restore replaces it with the original sample data.</p><button class="btn bad" data-rst="1">Restore sample data</button></div>`}
+const TXT={
+ddl:`-- DDL for PostgreSQL (create in this order; Alembic revision 0001 holds the same statements)
+CREATE TABLE roles (id SERIAL PRIMARY KEY, name VARCHAR(30) NOT NULL UNIQUE);
+CREATE TABLE users (id SERIAL PRIMARY KEY, full_name VARCHAR(100) NOT NULL, email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL, is_active BOOLEAN NOT NULL DEFAULT TRUE);
+CREATE TABLE user_roles (user_id INT REFERENCES users(id), role_id INT REFERENCES roles(id), PRIMARY KEY (user_id, role_id));
+CREATE TABLE audit_logs (id BIGSERIAL PRIMARY KEY, user_id INT REFERENCES users(id), action VARCHAR(20) NOT NULL,
+  details TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE departments (id SERIAL PRIMARY KEY, name VARCHAR(80) NOT NULL UNIQUE, head_id INT);
+CREATE TABLE teachers (id SERIAL PRIMARY KEY, full_name VARCHAR(100) NOT NULL, email VARCHAR(120) NOT NULL UNIQUE,
+  designation VARCHAR(50), department_id INT NOT NULL REFERENCES departments(id),
+  user_id INT UNIQUE REFERENCES users(id));                      -- one-to-one with users
+ALTER TABLE departments ADD FOREIGN KEY (head_id) REFERENCES teachers(id);
+CREATE TABLE programs (id SERIAL PRIMARY KEY, name VARCHAR(80) NOT NULL UNIQUE, department_id INT NOT NULL REFERENCES departments(id));
+CREATE TABLE students (
+  student_id VARCHAR(20) PRIMARY KEY CHECK (student_id ~ '^[A-Za-z0-9-]{3,20}$'),
+  full_name VARCHAR(100) NOT NULL, email VARCHAR(120) NOT NULL UNIQUE, phone VARCHAR(15) NOT NULL,
+  program_id INT NOT NULL REFERENCES programs(id),
+  semester_no SMALLINT NOT NULL CHECK (semester_no BETWEEN 1 AND 8),
+  status VARCHAR(12) NOT NULL DEFAULT 'Active' CHECK (status IN ('Active','Suspended','Withdrawn','Graduated')),
+  admission_date DATE NOT NULL CHECK (admission_date <= CURRENT_DATE));
+-- department is not stored on students: it is reached through programs (3NF)
+CREATE TABLE guardians (id SERIAL PRIMARY KEY, full_name VARCHAR(100) NOT NULL, phone VARCHAR(15) NOT NULL);
+CREATE TABLE student_guardian (student_id VARCHAR(20) REFERENCES students, guardian_id INT REFERENCES guardians,
+  relation VARCHAR(30) NOT NULL, PRIMARY KEY (student_id, guardian_id));
+CREATE TABLE courses (id SERIAL PRIMARY KEY, code VARCHAR(12) NOT NULL UNIQUE, title VARCHAR(100) NOT NULL,
+  credit_hours SMALLINT NOT NULL CHECK (credit_hours BETWEEN 1 AND 6),
+  department_id INT NOT NULL REFERENCES departments(id), teacher_id INT NOT NULL REFERENCES teachers(id));
+CREATE TABLE academic_sessions (id SERIAL PRIMARY KEY, name VARCHAR(20) NOT NULL UNIQUE,
+  start_date DATE NOT NULL, end_date DATE NOT NULL, CHECK (end_date > start_date));
+CREATE TABLE semesters (id SERIAL PRIMARY KEY, name VARCHAR(30) NOT NULL UNIQUE,
+  session_id INT NOT NULL REFERENCES academic_sessions(id), ord SMALLINT NOT NULL, UNIQUE (session_id, ord));
+CREATE TABLE enrollments (id SERIAL PRIMARY KEY, student_id VARCHAR(20) NOT NULL REFERENCES students,
+  course_id INT NOT NULL REFERENCES courses, semester_id INT NOT NULL REFERENCES semesters,
+  UNIQUE (student_id, course_id, semester_id));
+CREATE TABLE attendance (id BIGSERIAL PRIMARY KEY, enrollment_id INT NOT NULL REFERENCES enrollments,
+  att_date DATE NOT NULL CHECK (att_date <= CURRENT_DATE),
+  status CHAR(1) NOT NULL CHECK (status IN ('P','A','L')),     -- Present, Absent, Leave
+  UNIQUE (enrollment_id, att_date));                           -- no duplicate attendance
+CREATE TABLE assessments (id SERIAL PRIMARY KEY, name VARCHAR(50) NOT NULL,
+  type VARCHAR(12) NOT NULL CHECK (type IN ('Quiz','Assignment','Midterm','Final exam')),
+  course_id INT NOT NULL REFERENCES courses, semester_id INT NOT NULL REFERENCES semesters,
+  max_marks NUMERIC(6,2) NOT NULL CHECK (max_marks > 0), UNIQUE (name, course_id, semester_id));
+CREATE TABLE assessment_results (assessment_id INT REFERENCES assessments, enrollment_id INT REFERENCES enrollments,
+  marks NUMERIC(6,2) NOT NULL CHECK (marks >= 0), PRIMARY KEY (assessment_id, enrollment_id));
+CREATE TABLE fee_structures (id SERIAL PRIMARY KEY, name VARCHAR(50) NOT NULL, program_id INT NOT NULL REFERENCES programs,
+  amount NUMERIC(12,2) NOT NULL CHECK (amount > 0), UNIQUE (name, program_id));
+CREATE TABLE invoices (id SERIAL PRIMARY KEY, student_id VARCHAR(20) NOT NULL REFERENCES students,
+  semester_id INT NOT NULL REFERENCES semesters, due_date DATE NOT NULL, UNIQUE (student_id, semester_id));
+CREATE TABLE invoice_items (id SERIAL PRIMARY KEY, invoice_id INT NOT NULL REFERENCES invoices,
+  fee_structure_id INT NOT NULL REFERENCES fee_structures, amount NUMERIC(12,2) NOT NULL CHECK (amount > 0));
+CREATE TABLE payments (id SERIAL PRIMARY KEY, invoice_id INT NOT NULL REFERENCES invoices,
+  amount NUMERIC(12,2) NOT NULL CHECK (amount > 0), method VARCHAR(20) NOT NULL,
+  paid_on DATE NOT NULL DEFAULT CURRENT_DATE);
+
+-- Rules that span two tables use triggers (the API checks them too)
+CREATE FUNCTION check_marks() RETURNS trigger AS $$
+BEGIN
+  IF NEW.marks > (SELECT max_marks FROM assessments WHERE id = NEW.assessment_id)
+  THEN RAISE EXCEPTION 'marks exceed the assessment maximum'; END IF;
+  RETURN NEW;
+END $$ LANGUAGE plpgsql;
+CREATE TRIGGER trg_marks BEFORE INSERT OR UPDATE ON assessment_results
+  FOR EACH ROW EXECUTE FUNCTION check_marks();
+CREATE FUNCTION check_payment() RETURNS trigger AS $$
+BEGIN
+  IF NEW.amount > (SELECT SUM(amount) FROM invoice_items WHERE invoice_id = NEW.invoice_id)
+                - COALESCE((SELECT SUM(amount) FROM payments WHERE invoice_id = NEW.invoice_id), 0)
+  THEN RAISE EXCEPTION 'payment exceeds the invoice balance'; END IF;
+  RETURN NEW;
+END $$ LANGUAGE plpgsql;
+CREATE TRIGGER trg_pay BEFORE INSERT ON payments FOR EACH ROW EXECUTE FUNCTION check_payment();`,
+sql:`-- DML
+INSERT INTO students (student_id, full_name, email, phone, program_id, semester_no, admission_date)
+VALUES ('BSM5-25-20', 'Sara Khan', 'sara@college.edu', '0300-1234567', 1, 5, '2024-09-02');
+UPDATE students SET status = 'Suspended' WHERE student_id = 'BSM5-25-20';
+DELETE FROM students WHERE student_id = 'BSM5-25-20';   -- refused by the FK if enrollments exist
+
+-- DQL: JOIN + GROUP BY + aggregate + ORDER BY
+SELECT s.full_name, c.code,
+       ROUND(100.0 * SUM(r.marks) / SUM(a.max_marks), 1) AS pct
+FROM assessment_results r
+JOIN assessments a ON a.id = r.assessment_id
+JOIN enrollments e ON e.id = r.enrollment_id
+JOIN students s    ON s.student_id = e.student_id
+JOIN courses c     ON c.id = e.course_id
+GROUP BY s.full_name, c.code
+ORDER BY pct DESC;
+
+-- Attendance % (Leave is excused, so it is left out of the percentage)
+SELECT e.id, ROUND(100.0 * COUNT(*) FILTER (WHERE a.status = 'P') / COUNT(*), 1) AS pct
+FROM attendance a JOIN enrollments e ON e.id = a.enrollment_id
+WHERE a.status <> 'L'
+GROUP BY e.id;
+
+-- Outstanding balance per invoice (derived, never stored)
+SELECT i.id, SUM(ii.amount) - COALESCE(MAX(p.paid), 0) AS balance
+FROM invoices i
+JOIN invoice_items ii ON ii.invoice_id = i.id
+LEFT JOIN (SELECT invoice_id, SUM(amount) AS paid FROM payments GROUP BY invoice_id) p
+       ON p.invoice_id = i.id
+GROUP BY i.id
+HAVING SUM(ii.amount) - COALESCE(MAX(p.paid), 0) > 0
+ORDER BY balance DESC;
+
+-- Promotion check: failed courses in earlier semesters need results first (see Reports);
+-- unpaid earlier invoices:
+SELECT i.student_id, i.id AS invoice
+FROM invoices i JOIN semesters sm ON sm.id = i.semester_id
+WHERE sm.ord < :target_ord
+  AND (SELECT SUM(amount) FROM invoice_items WHERE invoice_id = i.id)
+    > COALESCE((SELECT SUM(amount) FROM payments WHERE invoice_id = i.id), 0);`,
+dcl:`-- DCL: database roles and privileges (mirrors the application roles)
+CREATE ROLE registrar; GRANT SELECT, INSERT, UPDATE ON students, enrollments TO registrar;
+CREATE ROLE accountant; GRANT SELECT, INSERT ON invoices, invoice_items, payments TO accountant;
+REVOKE UPDATE, DELETE ON payments FROM accountant;            -- receipts are immutable
+CREATE ROLE teacher; GRANT SELECT, INSERT, UPDATE ON attendance, assessment_results TO teacher;
+
+-- TCL: a valid payment is committed
+BEGIN;
+  INSERT INTO payments (invoice_id, amount, method) VALUES (12, 20000, 'Cash');
+COMMIT;
+
+-- TCL: an invalid payment is undone (the trigger raises an error, the transaction aborts)
+BEGIN;
+  INSERT INTO payments (invoice_id, amount, method) VALUES (12, 999999999, 'Cash');
+ROLLBACK;
+
+-- TCL: SAVEPOINT for bulk jobs, such as invoicing many students
+BEGIN;
+  INSERT INTO invoices (student_id, semester_id, due_date) VALUES ('BSM5-25-13', 3, '2026-12-31');
+  SAVEPOINT s1;
+  INSERT INTO invoices (student_id, semester_id, due_date) VALUES ('BSM5-25-13', 3, '2026-12-31'); -- duplicate: fails
+  ROLLBACK TO SAVEPOINT s1;      -- keeps the first insert
+COMMIT;`,
+plan:`BACKEND INTEGRATION PLAN (nothing below is running in this page)
+
+1. Folders   backend/app/{main.py, models.py, schemas.py, crud.py, deps.py, routers/}  alembic/  frontend/src/
+2. Install   pip install fastapi uvicorn sqlalchemy "psycopg[binary]" alembic pydantic passlib python-jose
+3. Database  createdb cms      DATABASE_URL=postgresql+psycopg://cms_user:PASSWORD@localhost/cms
+4. Alembic   alembic init alembic
+             alembic revision --autogenerate -m "initial schema"   (then add the two triggers by hand)
+             alembic upgrade head
+5. Run API   uvicorn app.main:app --reload        (interactive docs at /docs)
+6. React     VITE_API_URL=http://localhost:8000. Replace each function in the API tab with a fetch() call.
+7. Security  POST /auth/login returns a JWT. Every router uses Depends(require_role("Registrar", "Admin")).
+             Passwords are hashed with bcrypt. The role dropdown in this demo is removed.
+
+# models.py (SQLAlchemy 2.0)
+class Enrollment(Base):
+    __tablename__ = "enrollments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    student_id: Mapped[str] = mapped_column(ForeignKey("students.student_id"))
+    course_id: Mapped[int] = mapped_column(ForeignKey("courses.id"))
+    semester_id: Mapped[int] = mapped_column(ForeignKey("semesters.id"))
+    __table_args__ = (UniqueConstraint("student_id", "course_id", "semester_id"),)
+
+# schemas.py (Pydantic v2)
+class PaymentIn(BaseModel):
+    invoice_id: int
+    amount: condecimal(gt=0)
+    method: Literal["Cash", "Bank transfer", "Online"]
+
+# routers/payments.py   (the Pay button becomes this endpoint)
+@router.post("/payments", status_code=201)
+def pay(body: PaymentIn, db: Session = Depends(get_db),
+        user=Depends(require_role("Accountant", "Admin"))):
+    try:
+        balance = invoice_balance(db, body.invoice_id)       # SUM(items) - SUM(payments)
+        if body.amount > balance:
+            raise HTTPException(422, "Payment exceeds balance " + str(balance))
+        p = Payment(**body.model_dump()); db.add(p)
+        db.add(AuditLog(user_id=user.id, action="INSERT", details="payment"))
+        db.commit()                                          # COMMIT
+        return p
+    except Exception:
+        db.rollback()                                        # ROLLBACK
+        raise
+
+// React: the same step from the browser
+const res = await fetch(API + "/payments", { method: "POST",
+  headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+  body: JSON.stringify({ invoice_id, amount, method }) });
+if (!res.ok) showError((await res.json()).detail); else showToast("Payment recorded");`,
+nf:`UNNORMALIZED   fee_sheet(student_id, name, program, dept, dept_head, courses[], guardians[], amount_paid)
+1NF            one value per cell: courses[] -> rows in enrollments, guardians[] -> rows in student_guardian
+2NF            enrollments key is (student_id, course_id, semester_id): name depends on student_id only -> students
+3NF            dept and dept_head depend on program, not on the student -> programs -> departments -> teachers
+RESULT         students, programs, departments, teachers, courses, enrollments, guardians, student_guardian`};
+function pDb(){const T=[["arch","Architecture"],["erd","ERD"],["ddl","PostgreSQL schema"],["sql","DML & DQL"],["dcl","DCL & TCL"],["nf","Normalization"],["api","API"],["plan","Backend plan"],["test","Tests"]];let b;
+if(S.DT=="arch")b=`<div class="panel"><h3>Real vs simulated</h3>${tb(["Layer","Planned","In this page"],[["Frontend","React.js","Plain HTML/JS page standing in for the React UI"],["API","FastAPI + Pydantic","<b>Not connected.</b> JS functions imitate the endpoints; field checks mirror Pydantic validation"],["Database","PostgreSQL + SQLAlchemy","<b>Not connected.</b> Data is kept in this browser (localStorage). Constraint errors are simulated"],["Migrations","Alembic","Not included here. See the DDL tab for the schema"],["Authentication and access control","Login with JWT; roles checked on the server for every request","<b>DEMO ONLY.</b> A dropdown hides screens in the browser. There is no login and no real security"]])}</div>
+<div class="panel"><h3>Request workflow (real system)</h3><pre>React form → fetch() → FastAPI route → Pydantic validates body
+ → service checks business rules → SQLAlchemy session (transaction)
+ → PostgreSQL enforces PK / FK / UNIQUE / CHECK → COMMIT or ROLLBACK
+ → JSON response → React updates the table and shows a notification</pre><p class="mut">In this demo the same steps run in the browser: validation, rule check, transaction (snapshot, rollback on error), save, redraw.</p></div>`;
+else if(S.DT=="erd"){const N=[["roles",0,0,"id","—","i"],["user_roles",1,0,"user_id + role_id","user_id, role_id","i",1],["users",2,0,"id","—","i"],["audit_logs",3,0,"id","user_id","i"],["departments",0,1,"id","head_id","a"],["teachers",1,1,"id","department_id, user_id","a"],["courses",2,1,"id","department_id, teacher_id","a"],["academic_sessions",3,1,"id","—","a"],["semesters",4,1,"id","session_id","a"],["programs",0,2,"id","department_id","a"],["students",1,2,"student_id","program_id","a"],["enrollments",2,2,"id","student_id, course_id, semester_id","a",1],["assessments",3,2,"id","course_id, semester_id","a"],["fee_structures",4,2,"id","program_id","f"],["guardians",0,3,"id","—","a"],["student_guardian",1,3,"student_id + guardian_id","student_id, guardian_id","a",1],["attendance",2,3,"id","enrollment_id","a"],["assessment_results",3,3,"assessment_id + enrollment_id","assessment_id, enrollment_id","a",1],["invoices",4,3,"id","student_id, semester_id","f"],["invoice_items",3,4,"id","invoice_id, fee_structure_id","f"],["payments",4,4,"id","invoice_id","f"]];
+const Ed=[["roles","user_roles","user_roles.role_id"],["users","user_roles","user_roles.user_id"],["users","audit_logs","audit_logs.user_id"],["users","teachers","teachers.user_id (UNIQUE)","11"],["departments","teachers","teachers.department_id"],["teachers","departments","departments.head_id (nullable)","1N",1],["departments","courses","courses.department_id"],["departments","programs","programs.department_id"],["teachers","courses","courses.teacher_id"],["academic_sessions","semesters","semesters.session_id"],["programs","students","students.program_id"],["programs","fee_structures","fee_structures.program_id"],["students","enrollments","enrollments.student_id"],["courses","enrollments","enrollments.course_id"],["semesters","enrollments","enrollments.semester_id"],["enrollments","attendance","attendance.enrollment_id"],["courses","assessments","assessments.course_id"],["semesters","assessments","assessments.semester_id"],["assessments","assessment_results","assessment_results.assessment_id"],["enrollments","assessment_results","assessment_results.enrollment_id"],["students","student_guardian","student_guardian.student_id"],["guardians","student_guardian","student_guardian.guardian_id"],["students","invoices","invoices.student_id"],["semesters","invoices","invoices.semester_id"],["invoices","invoice_items","invoice_items.invoice_id"],["fee_structures","invoice_items","invoice_items.fee_structure_id"],["invoices","payments","payments.invoice_id"]];
+const pos=n=>{const o=N.find(x=>x[0]==n);return[o[1]*250+107,o[2]*130+38]},C={i:"#8e6bd1",a:"#2b7bd8",f:"#1d9a63"};
+const ep=(a,b,off)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.min(107/Math.abs(dx||1e-9),38/Math.abs(dy||1e-9)),l=Math.hypot(dx,dy),u=t+off/l;return[a[0]+dx*u,a[1]+dy*u+4]};
+const lb=(p,t)=>`<text x="${p[0]}" y="${p[1]}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)" stroke="var(--surf)" stroke-width="4" paint-order="stroke">${t}</text>`;
+b=`<div class="panel"><p class="mut"><span class="tag" style="border:2px solid ${C.i}">Identity and access</span> <span class="tag" style="border:2px solid ${C.a}">Academic</span> <span class="tag" style="border:2px solid ${C.f}">Finance</span> <span class="tag warn">Shaded = junction table (resolves many-to-many)</span><br>Each line is a foreign key: <b>1</b> sits at the parent table, <b>N</b> at the child. The users–teachers line is one-to-one. The full list is in the table below.</p><div class="tw"><svg viewBox="0 0 1250 600" style="min-width:980px;width:100%" role="img" aria-label="Entity relationship diagram">${Ed.filter(e=>!e[4]).map(([a,c,f,t])=>{const p=pos(a),q=pos(c);return`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--mut)" stroke-width="1.5"/>`+lb(ep(p,q,14),"1")+lb(ep(q,p,14),t=="11"?"1":"N")}).join("")}${N.map(([n,c,r,pkc,fk,g,j])=>`<rect x="${c*250}" y="${r*130}" width="214" height="76" rx="8" fill="${j?"rgba(242,169,59,.3)":"var(--surf)"}" stroke="${C[g]}" stroke-width="2.5"/><text x="${c*250+107}" y="${r*130+22}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${n}</text><text x="${c*250+107}" y="${r*130+42}" text-anchor="middle" font-size="11" fill="var(--ink)">PK ${pkc}</text><text x="${c*250+107}" y="${r*130+60}" text-anchor="middle" font-size="11" fill="var(--mut)">FK ${fk}</text>`).join("")}</svg></div></div><div class="panel"><h3>Relationships and keys</h3>${tb(["Parent (1)","Child (N)","Foreign key","Cardinality","On delete"],Ed.map(([a,c,f,t])=>[a,c,"<code>"+f+"</code>",t=="11"?"1 : 1":"1 : N","RESTRICT"]))}<p class="mut">Many-to-many relationships: students–guardians (student_guardian), users–roles (user_roles), students–courses per semester (enrollments), assessments–enrollments (assessment_results). Every table has a primary key; every foreign key is NOT NULL except departments.head_id and teachers.user_id.</p></div>`}
+else if(S.DT=="nf")b=`<div class="panel"><h3>Normalization to 3NF</h3><pre>${esc(TXT.nf)}</pre><ul><li><b>1NF:</b> every column holds one atomic value. Guardians and roles are separate rows, not comma lists.</li><li><b>2NF:</b> in tables with composite keys (student_guardian, user_roles, assessment_results) every other column depends on the whole key. A student’s program lives in students, not in enrollments.</li><li><b>3NF:</b> no non-key column depends on another non-key column. Department name is stored once and referenced by id; a course stores department_id, not the department’s name or head.</li><li><b>Derived values are not stored:</b> invoice total, amount paid, balance, percentage, grade and GPA are computed with SUM/JOIN, so they can never disagree with the source rows.</li><li><b>Deliberate copy:</b> invoice_items.amount keeps the fee at billing time, so later fee changes do not rewrite old invoices. It is history, not redundancy.</li></ul></div>`;
+else if(S.DT=="test")b=testUI();else if(S.DT=="api")b=apiUI();else b=`<div class="panel"><pre>${esc(TXT[S.DT])}</pre></div>`;
+return`<div class="tabs noprint">${T.map(([k,n])=>`<button class="${k==S.DT?"on":""}" data-tab="DT:${k}">${n}</button>`).join("")}</div>`+b}
+const F={inv(d){const s=DB.stu.find(x=>x.id==d.s);if(!d.due)throw"Due date is required (NOT NULL violation).";if(DB.inv.some(i=>i.s==d.s&&i.sem==d.sem))throw"An invoice for this student and semester already exists (UNIQUE violation).";const f=DB.fs.filter(x=>x.prog==s.prog);if(!f.length)throw"No fee structure is defined for "+L("prog",s.prog)+".";
+const v={id:++DB.n,s:d.s,sem:+d.sem,due:d.due};DB.inv.push(v);f.forEach(x=>DB.ii.push({id:++DB.n,inv:v.id,fs:x.id,amt:x.amt}));log("INSERT","Invoice "+nm(v)+" for "+s.name);return"Invoice "+nm(v)+" generated for "+pk(itot(v))+"."},
+set(d){const g=[d.g0,d.g1,d.g2,d.g3].map(Number),a=+d.att;if(!d.name.trim())throw"Institution name is required.";if(g.some(isNaN)||!(g[0]<=100&&g[0]>g[1]&&g[1]>g[2]&&g[2]>g[3]&&g[3]>0))throw"Grade cut-offs must decrease from A to D and stay between 1 and 100.";if(isNaN(a)||a<0||a>100)throw"Attendance minimum must be 0 to 100.";
+Object.assign(DB.cfg,{name:d.name.trim(),cur:+d.cur,att:a,g});log("UPDATE","Settings changed");return"Settings saved."}};
+function draw(){P=perms();let v=M[view]?view:"dash";view=v;
+$("nav").innerHTML=`<h1>${esc(DB.cfg.name)}</h1><small>College Management System</small>`+G.map(([g,ms])=>{const a=ms.filter(can);return a.length?`<div class="gl">${g}</div>`+a.map(m=>`<button class="${m==v?"on":""}" data-v="${m}"><i>${M[m][0][0]}</i>${M[m][0]}</button>`).join(""):""}).join("");
+$("top").innerHTML=`<button class="ham" data-menu aria-label="Menu">☰</button><span class="inst">${esc(DB.cfg.name)}</span><span class="chip">DEMO ONLY: simulated data, not connected to PostgreSQL or FastAPI</span><label class="as">Demo role switch<select id="cu">${DB.usr.map(u=>`<option value="${u.id}" ${u.id==DB.cu?"selected":""}>${esc(u.name+" ("+DB.ur.filter(r=>r.u==u.id).map(r=>L("role",r.r)).join(", ")+")")}</option>`).join("")}</select></label>`;
+if(!can(v)){if(lastDen!=v+DB.cu){lastDen=v+DB.cu;log("DENIED","Blocked access to "+M[v][0]);save()}$("app").innerHTML=`<h2>Access denied</h2><p class="sub">Your role cannot open “${esc(M[v][0])}”. The attempt was written to the audit log.</p>`;return}
+$("app").innerHTML=`<h2>${M[v][0]}</h2><p class="sub">${M[v][1]}</p>`+M[v][2]()}
+let view=(location.hash||"#dash").slice(1);
+onhashchange=()=>{view=(location.hash||"#dash").slice(1);document.body.classList.remove("nv");draw()};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset,sp=x=>x.split(/:(.*)/s);
+if(D.v){document.body.classList.remove("nv");location.hash=D.v;return}else if(D.menu){document.body.classList.toggle("nv");return}
+else if(D.add)openF(D.add);else if(D.ed){const[k,i]=sp(D.ed);openF(k,i)}
+else if(D.dl){const[k,i]=sp(D.dl),r=DB[k].find(x=>String(x.id)==i);$("cm").textContent="Delete this record from "+E[k].n.toLowerCase()+" ("+(r.name||r.id)+")? This cannot be undone.";PD=()=>run(()=>del(k,r.id));$("cf").showModal()}
+else if(D.pf)profF(D.pf);else if(D.pm){const i=D.pm;$("cm").textContent="Promote "+L("stu",i)+" to the next semester? Eligibility is checked again when you confirm.";PD=()=>run(()=>promote(i));$("cf").showModal()}else if(D.act=="tests"){TR=runTests();draw()}else if(D.pay)payF(+D.pay);else if(D.iv)ivF(+D.iv);else if(D.rc)rcpt(+D.rc);else if(D.tab){const[k,v]=sp(D.tab);S[k]=v;draw()}
+else if(D.rst){$("cm").textContent="Restore the original sample data? Your changes will be lost.";PD=()=>{DB=seed();save();toast("Sample data restored.");draw()};$("cf").showModal()}
+else if(D.x=="close")$("dlg").close();else if(D.x=="print")window.print();
+else if(D.sv=="att")run(()=>{if(!S.d||S.d>today())throw"Choose a valid date that is not in the future.";const[c,s]=S.o.split(":"),en=enrOf(c,s);en.forEach(e=>{const r=document.querySelector(`input[name="a${e.id}"]:checked`),v=r?r.value:"P";setAtt(e.id,S.d,v)});log("UPSERT","Attendance saved for "+L("crs",c)+" on "+S.d);return"Attendance saved for "+en.length+" students."});
+else if(D.sv=="marks")run(()=>{const a=DB.asm.find(x=>x.id==S.am);let n=0;enrOf(a.crs,a.sem).forEach(e=>{const v=$("m"+e.id).value;if(v==="")return;setMark(a.id,e.id,v);n++});log("UPSERT","Marks saved for "+a.name+" "+L("crs",a.crs));return n+" mark(s) saved."})});
+$("cf").onclose=()=>{const f=$("cf").returnValue=="yes"&&PD;$("cf").returnValue="";if(f)PD();PD=null};
+document.addEventListener("submit",e=>{const t=e.target;if(t.id=="ff"){e.preventDefault();if(!H){$("dlg").close();return}try{const m=tx(()=>H(Object.fromEntries(new FormData(t))));save();$("dlg").close();toast(m);draw()}catch(x){$("ferr").textContent=String(x)}return}
+const f=t.dataset.f;if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(t));run(()=>F[f](d))});
+document.addEventListener("input",e=>{const t=e.target,k=t.dataset.q;if(!k)return;Q[k]=t.value;const p=t.selectionStart;draw();const n=document.querySelector(`[data-q="${k}"]`);n.focus();n.setSelectionRange(p,p)});
+document.addEventListener("change",e=>{const t=e.target,D=t.dataset;
+if(D.fl){Q[D.fl=="inf"?"inf":D.fl+"f"]=t.value;draw()}else if(D.rp){const[r,m]=D.rp.split(":"),o=DB.role.find(x=>x.id==r);o.m=t.checked?o.m.concat(m):o.m.filter(x=>x!=m);log("UPDATE","Permission "+o.name+" / "+M[m][0]+(t.checked?" granted":" revoked"));save();toast("Permission updated.")}
+else if(t.id=="ato"){S.o=t.value;draw()}else if(t.id=="atd"){S.d=t.value;draw()}else if(t.id=="amk"){S.am=+t.value;draw()}else if(t.id=="rsel"){S.rs=t.value;draw()}else if(t.id=="cu"){DB.cu=+t.value;save();draw()}});
+draw();
+</script></body></html>
